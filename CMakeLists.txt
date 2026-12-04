@@ -27,6 +27,7 @@ if(NOT DEFINED AUTHCAT_CLIENT_BUILD OR NOT AUTHCAT_CLIENT_BUILD)
   src/server/password_reset_form_endpoint.cpp
   src/server/password_reset_endpoint.cpp
   src/server/oidc_userinfo_endpoint.cpp
+  src/server/oidc/discover_configuration_endpoint.cpp
 )
 
   target_include_directories(AuthCat-Server PUBLIC

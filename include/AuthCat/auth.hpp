@@ -31,6 +31,7 @@ struct ServerConfig {
   std::string dbUrl;
   std::string dbUsername;
   std::string dbPassword;
+  std::string jwtPublic;
   std::string jwtSecret;
   std::string oidcIssuer;
   std::string oidcPfpRoot;

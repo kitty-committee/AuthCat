@@ -23,6 +23,8 @@ build
 .cache
 
 Assets/server_conf.json
+Assets/*.pem
+Assets/jwks.json
 
 test.txt
 vgcore*

@@ -17,6 +17,11 @@ int main() {
       nathcat::auth::getConfig<struct nathcat::auth::ServerConfig>(
           "Assets/server_conf.json");
 
+  nathcat::auth::util::jwt_rsa_public =
+      nathcat::auth::util::read_file(nathcat::auth::serverConfig.jwtPublic);
+  nathcat::auth::util::jwt_rsa_private =
+      nathcat::auth::util::read_file(nathcat::auth::serverConfig.jwtSecret);
+
   // Init RNG
   cryptorand_init(nathcat::auth::rng);
 
@@ -35,7 +40,10 @@ int main() {
        {"/reset-password",
         {nathcat::auth::password_reset_form_endpoint, nullptr}},
        {"/reset-password/reset",
-        {nullptr, nathcat::auth::password_reset_endpoint}}});
+        {nullptr, nathcat::auth::password_reset_endpoint}},
+       {"/.well-known/openid-configuration",
+        {nathcat::auth::oidc_discovery_configuration_endpoint, nullptr}},
+       {"/oidc/jwks", {nathcat::auth::oidc_jwks_endpoint, nullptr}}});
 
   s.registerEndpoint({"/test", {test, nullptr}});
 

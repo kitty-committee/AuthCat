@@ -9,6 +9,7 @@
 #include "jdbc/cppconn/connection.h"
 #include <api/api.hpp>
 #include <cstdint>
+#include <httplib.h>
 #include <memory>
 
 #define OAUTH_LOGIN_PAGE_PATH "Assets/html/login.html"
@@ -36,6 +37,9 @@ namespace util {
 extern std::regex client_auth_regex;
 extern std::regex client_auth_b64_regex;
 extern std::regex bearer_token_auth_regex;
+
+extern std::string jwt_rsa_public;
+extern std::string jwt_rsa_private;
 
 /**
  * @brief Read the contents of a file
@@ -92,6 +96,11 @@ void user_data_endpoint(const httplib::Request &req, httplib::Response &res);
 
 void oidc_userinfo_endpoint(const httplib::Request &req,
                             httplib::Response &res);
+
+void oidc_discovery_configuration_endpoint(const httplib::Request &req,
+                                           httplib::Response &res);
+
+void oidc_jwks_endpoint(const httplib::Request &req, httplib::Response &res);
 } // namespace auth
 } // namespace nathcat
 

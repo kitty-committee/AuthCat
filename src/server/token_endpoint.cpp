@@ -163,7 +163,8 @@ void nathcat::auth::token_endpoint(const httplib::Request &req,
           .set_audience({client.id})
           .set_expires_in(std::chrono::seconds(ACCESS_TOKEN_EXPIRY_TIME))
           .set_issued_at(std::chrono::system_clock::now())
-          .sign(jwt::algorithm::hs256{serverConfig.jwtSecret});
+          .sign(jwt::algorithm::rs256{util::jwt_rsa_public,
+                                      util::jwt_rsa_private});
 
   // Access token has been generated and successfully inserted into
   // the DB, we must now serve it to the client.

@@ -4,12 +4,15 @@
 #include <AuthCat/auth_grant.hpp>
 #include <AuthCat/oauth.hpp>
 #include <api/sql.hpp>
+#include <string>
 
 namespace nathcat {
 namespace auth {
 sql::Driver *driver = sql::mysql::get_driver_instance();
 struct ServerConfig serverConfig = {};
 cryptorand *rng = (cryptorand *)malloc(sizeof(cryptorand));
+std::string util::jwt_rsa_public = "";
+std::string util::jwt_rsa_private = "";
 
 } // namespace auth
 } // namespace nathcat
