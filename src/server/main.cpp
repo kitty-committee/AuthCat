@@ -29,6 +29,7 @@ int main() {
        {"/token/validate",
         {nathcat::auth::validate_access_token_endpoint, nullptr}},
        {"/user", {nathcat::auth::user_data_endpoint, nullptr}},
+       {"/oidc/user", {nathcat::auth::oidc_userinfo_endpoint, nullptr}},
        {"/reset-password/request",
         {nullptr, nathcat::auth::request_password_reset_endpoint}},
        {"/reset-password",
