@@ -14,6 +14,10 @@ namespace auth {
 namespace util {
 std::regex client_auth_regex("Basic (.*):(.*)");
 std::regex bearer_token_auth_regex("Bearer (.*)");
+std::regex
+    client_auth_b64_regex("^Basic "
+                          "((?:[A-Za-z0-9+\\/]{4})*(?:[A-Za-z0-9+\\/"
+                          "]{4}|[A-Za-z0-9+\\/]{3}=|[A-Za-z0-9+\\/]{2}={2}))$");
 
 bool validate_auth_grant(std::unique_ptr<sql::Connection> &db, AuthGrant grant,
                          std::string client_id) {

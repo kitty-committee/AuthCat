@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.28.3)
 
 if(NOT DEFINED AUTHCAT_CLIENT_BUILD OR NOT AUTHCAT_CLIENT_BUILD)
 
+  find_package(jwt-cpp CONFIG REQUIRED)
+
   project(AuthCat-Server)
 
   add_subdirectory(libs)
@@ -24,6 +26,7 @@ if(NOT DEFINED AUTHCAT_CLIENT_BUILD OR NOT AUTHCAT_CLIENT_BUILD)
   src/server/request_password_reset_endpoint.cpp
   src/server/password_reset_form_endpoint.cpp
   src/server/password_reset_endpoint.cpp
+  src/server/oidc_userinfo_endpoint.cpp
 )
 
   target_include_directories(AuthCat-Server PUBLIC
@@ -46,6 +49,7 @@ if(NOT DEFINED AUTHCAT_CLIENT_BUILD OR NOT AUTHCAT_CLIENT_BUILD)
   #lexbor-html
   #lexbor-dom
   lexbor
+  jwt-cpp::jwt-cpp
 )
 
   project(hashtest)

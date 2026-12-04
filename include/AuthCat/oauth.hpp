@@ -34,6 +34,7 @@ struct client {
 namespace util {
 
 extern std::regex client_auth_regex;
+extern std::regex client_auth_b64_regex;
 extern std::regex bearer_token_auth_regex;
 
 /**
@@ -88,6 +89,9 @@ void password_reset_endpoint(const httplib::Request &req,
  * @brief Gets user data from the DB based on an access token.
  */
 void user_data_endpoint(const httplib::Request &req, httplib::Response &res);
+
+void oidc_userinfo_endpoint(const httplib::Request &req,
+                            httplib::Response &res);
 } // namespace auth
 } // namespace nathcat
 
