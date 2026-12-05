@@ -8,6 +8,7 @@
 #include <AuthCat/auth_grant.hpp>
 #include <AuthCat/oauth.hpp>
 #include <boost/multiprecision/cpp_int.hpp>
+#include <httplib.h>
 #include <jwt-cpp/jwt.h>
 #include <regex>
 #include <sstream>
@@ -39,34 +40,49 @@ std::string base64Decoder(std::string encoded) {
 void nathcat::auth::token_endpoint(const httplib::Request &req,
                                    httplib::Response &res) {
   if (!req.has_param("grant_type") || !req.has_param("code") ||
-      req.get_param_value("grant_type").compare("authorization_code") != 0 ||
-      !req.has_header("Authorization")) {
+      req.get_param_value("grant_type").compare("authorization_code") != 0) {
     res.status = httplib::StatusCode::BadRequest_400;
     res.set_content("{\"error\":\"invalid_request\"}", "application/json");
     return;
   }
 
-  std::string auth_header = req.get_header_value("Authorization");
-  std::smatch auth_match;
   std::string client_username, client_password;
 
-  // If the client credentials are encoded in base64, decode them and continue
-  // with the authentication
-  if (std::regex_match(auth_header, auth_match, util::client_auth_b64_regex)) {
-    std::string b64 = auth_match[1];
-    auth_header = base64Decoder(b64);
-  }
+  if (req.has_param("Authorization")) {
+    std::string auth_header = req.get_header_value("Authorization");
+    std::smatch auth_match;
 
-  // The authorization header supplied is of the wrong format, respond with an
-  // bad request error
-  if (!std::regex_match(auth_header, auth_match, util::client_auth_regex)) {
+    // If the client credentials are encoded in base64, decode them and continue
+    // with the authentication
+    if (std::regex_match(auth_header, auth_match,
+                         util::client_auth_b64_regex)) {
+      std::string b64 = auth_match[1];
+      auth_header = base64Decoder(b64);
+    }
 
-    res.status = httplib::StatusCode::BadRequest_400;
-    res.set_content("{\"error\":\"invalid_request\"}", "application/json");
-    return;
+    // The authorization header supplied is of the wrong format, respond with an
+    // bad request error
+    if (!std::regex_match(auth_header, auth_match, util::client_auth_regex)) {
+
+      res.status = httplib::StatusCode::BadRequest_400;
+      res.set_content("{\"error\":\"invalid_request\"}", "application/json");
+      return;
+    } else {
+      client_username = auth_match[1];
+      client_password = auth_match[2];
+    }
   } else {
-    client_username = auth_match[1];
-    client_password = auth_match[2];
+    // The client credentials must have been supplied in seperate POST
+    // parameters, client_id and client_secret
+
+    if (!req.has_param("client_id") || !req.has_param("client_secret")) {
+      res.status = httplib::StatusCode::BadRequest_400;
+      res.set_content("{\"error\":\"invalid_request\"}", "application/json");
+      return;
+    }
+
+    client_username = req.get_param_value("client_id");
+    client_password = req.get_param_value("client_secret");
   }
 
   // Attempt to open a connection to the database
