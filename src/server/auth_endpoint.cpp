@@ -77,7 +77,9 @@ void nathcat::auth::auth_endpoint(const httplib::Request &req,
         std::unordered_map<std::string, std::string>{
             {"client_id", client.id},
             {"client_name", client.name},
-            {"client_redirection_uri", client.redirectionUri}});
+            {"client_redirection_uri", req.has_param("redirect_uri")
+                                           ? req.get_param_value("redirect_uri")
+                                           : client.redirectionUri}});
 
     res.status = httplib::StatusCode::OK_200;
     res.set_content(c, "text/html");
@@ -184,7 +186,15 @@ void nathcat::auth::auth_form_endpoint(const httplib::Request &req,
     stateParam.append(req.get_param_value("state"));
   }
 
+  std::string redirect_uri =
+      client.redirectionUri.append(codeParam).append(stateParam);
+
+  if (req.has_param("redirect_uri")) {
+    redirect_uri = req.get_param_value("redirect_uri")
+                       .append(codeParam)
+                       .append(stateParam);
+  }
+
   res.status = httplib::StatusCode::Found_302;
-  res.set_header("Location",
-                 client.redirectionUri.append(codeParam).append(stateParam));
+  res.set_header("Location", redirect_uri);
 }

@@ -70,6 +70,13 @@
             document.getElementById("form").action += "&state=" + state;
           }
 
+          let redirect_uri = params.get("redirect_uri");
+
+          if (redirect_uri) {
+            document.getElementById("form").action +=
+              "&redirect_uri=" + redirect_uri;
+          }
+
           function reset_password() {
             let email = prompt(
               "Please enter the email address associated with your account.",
