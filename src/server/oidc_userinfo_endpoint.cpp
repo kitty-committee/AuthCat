@@ -28,6 +28,7 @@ void nathcat::auth::oidc_userinfo_endpoint(const httplib::Request &req,
                                  {"nickname", u.username},
                                  {"name", u.fullName},
                                  {"picture", pfpPath},
-                                 {"email", u.email}},
+                                 {"email", u.email}}
+                      .dump(),
                   "application/json");
 }
