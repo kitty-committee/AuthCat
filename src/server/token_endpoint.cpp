@@ -172,7 +172,7 @@ void nathcat::auth::token_endpoint(const httplib::Request &req,
   }
 
   // Create an ID token, in line with OpenID connect specification
-  auto token =
+  std::string token =
       jwt::create()
           .set_issuer(serverConfig.oidcIssuer)
           .set_subject(std::to_string(user))

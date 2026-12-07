@@ -15,6 +15,10 @@ void from_json(const nlohmann::json &j, struct ServerConfig &conf) {
   j.at("dbUrl").get_to(conf.dbUrl);
   j.at("dbUsername").get_to(conf.dbUsername);
   j.at("dbPassword").get_to(conf.dbPassword);
+  j.at("jwtPublic").get_to(conf.jwtPublic);
+  j.at("jwtSecret").get_to(conf.jwtSecret);
+  j.at("oidcIssuer").get_to(conf.oidcIssuer);
+  j.at("oidcPfpRoot").get_to(conf.oidcPfpRoot);
 }
 } // namespace auth
 } // namespace nathcat
