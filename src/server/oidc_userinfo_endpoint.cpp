@@ -24,7 +24,7 @@ void nathcat::auth::oidc_userinfo_endpoint(const httplib::Request &req,
   std::string pfpPath = serverConfig.oidcPfpRoot;
   pfpPath = pfpPath.append("/").append(u.pfpPath);
 
-  res.set_content(nlohmann::json{{"sub", u.id},
+  res.set_content(nlohmann::json{{"sub", std::to_string(u.id)},
                                  {"nickname", u.username},
                                  {"name", u.fullName},
                                  {"picture", pfpPath},
