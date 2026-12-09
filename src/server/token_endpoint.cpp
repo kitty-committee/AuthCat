@@ -42,13 +42,15 @@ void nathcat::auth::token_endpoint(const httplib::Request &req,
   if (!req.has_param("grant_type") || !req.has_param("code") ||
       req.get_param_value("grant_type").compare("authorization_code") != 0) {
     res.status = httplib::StatusCode::BadRequest_400;
-    res.set_content("{\"error\":\"invalid_request\"}", "application/json");
+    res.set_content("{\"error\":\"invalid_request\", \"description\": "
+                    "\"Missing parameter or invalid grant_type\"}",
+                    "application/json");
     return;
   }
 
   std::string client_username, client_password;
 
-  if (req.has_param("Authorization")) {
+  if (req.has_header("Authorization")) {
     std::string auth_header = req.get_header_value("Authorization");
     std::smatch auth_match;
 
@@ -65,7 +67,9 @@ void nathcat::auth::token_endpoint(const httplib::Request &req,
     if (!std::regex_match(auth_header, auth_match, util::client_auth_regex)) {
 
       res.status = httplib::StatusCode::BadRequest_400;
-      res.set_content("{\"error\":\"invalid_request\"}", "application/json");
+      res.set_content("{\"error\":\"invalid_request\", \"description\": "
+                      "\"Authorization header is of the wrong format\"}",
+                      "application/json");
       return;
     } else {
       client_username = auth_match[1];
@@ -77,7 +81,9 @@ void nathcat::auth::token_endpoint(const httplib::Request &req,
 
     if (!req.has_param("client_id") || !req.has_param("client_secret")) {
       res.status = httplib::StatusCode::BadRequest_400;
-      res.set_content("{\"error\":\"invalid_request\"}", "application/json");
+      res.set_content("{\"error\":\"invalid_request\", \"description\": "
+                      "\"Missing client parameters\"}",
+                      "application/json");
       return;
     }
 
